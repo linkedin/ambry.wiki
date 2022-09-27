@@ -58,6 +58,8 @@ The user metadata as response headers.
 The user metadata and blob properties as response headers.
 ###### Replicas
 The location of the all the replicas that have the blob including hostname, port and mount path
+###### BlobChunkIds
+The chunk blob Ids for composite blob.
 ##### _Success response_
 A successful response for non-range requests is indicated by the status code `200 OK`. A successful response for range requests is indicated by the status code `206 Partial Content`.
 In the case of a partial content response, the following response header will be populated.
@@ -95,6 +97,8 @@ The response headers will contain the user metadata that was uploaded (if any) a
 | x-ambry-enc-um- | String | Zero or more headers with this prefix that represent user metadata with encoded values. |
 ###### Replicas
 The body of the response will contain a JSON listing all the replicas that contain the blob
+###### BlobChunkIds
+The body of the response will contain a JSON listing all the blob chunk Ids for the composite blob.
 ##### _Failure response_
 See [[standard error codes|Rest-API#standard-error-codes]].  
 #### Sample Response
@@ -149,8 +153,14 @@ See [[standard error codes|Rest-API#standard-error-codes]].
     HTTP/1.1 200 OK
     Content-Type: application/json
     Content-Length: 48
-    
+    ...
     {"replicas":["Replica[localhost:15088:/tmp/1]"]}
+###### BlobChunkIds
+     HTTP/1.1 200 OK
+     Date: Tue, 27 Sep 2022 22:53:34 GMT
+     Last-Modified: Tue, 27 Sep 2022 22:52:54 GMT
+     ...
+     {"blobChunkIds":["AAYQAQSTAAoAAQAAAAAAAC8CB6YATdRSQxOoxawVrs---w","AAYQAQSTAAoAAQAAAAAAAEvj5ROXPHWFRtS24Fv69sYlkw"]}
 ### Other
 #### Not Modified
 GET of blob content supports the "If-Modified-Since" header and returns `304 Not_Modified` if the blob has not been modified since the time specified
